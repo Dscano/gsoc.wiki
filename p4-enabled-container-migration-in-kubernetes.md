@@ -71,7 +71,7 @@ The following diagram shows the initial network topology, with three hosts (`h1`
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/simple_lb_light.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/simple_lb_dark.png">
-  <img alt="Shows a graph of nodes and switches to demostrate a simple load balancing solution." src="assets/simple_lb_dark.png" width="500">
+  <img alt="Shows a graph of nodes and switches to demostrate a simple load balancing solution." src="assets/p4-enabled-container-migration-in-kubernetes/assets/simple_lb_dark.png" width="500">
 </picture>
 
 
@@ -89,7 +89,7 @@ The controller also keeps track of the match-action table state, by a target IP 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/controller_light.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/controller_dark.png">
-  <img alt="Shows a flow chart of interaction between the user script, controller and BMv2 switch." src="assets/controller_dark.png" width="700">
+  <img alt="Shows a flow chart of interaction between the user script, controller and BMv2 switch." src="assets/p4-enabled-container-migration-in-kubernetes/assets/controller_dark.png" width="700">
 </picture>
 
 During this stage, we faced minor issues:
@@ -133,7 +133,7 @@ The following diagram shows the created topology, including the virtual interfac
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/linux_network_light.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/linux_network_dark.png">
-  <img alt="Shows a graph with hosts and switches in the system, wired up via veth pairs." src="assets/linux_network_dark.png" width="600">
+  <img alt="Shows a graph with hosts and switches in the system, wired up via veth pairs." src="assets/p4-enabled-container-migration-in-kubernetes/assets/linux_network_dark.png" width="600">
 </picture>
 
 
@@ -154,7 +154,7 @@ The following diagram shows the network topology of a single host and the connec
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/container_interface_light.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/container_interface_dark.png">
-  <img alt="Shows how a container (h1) is connected to its network (h1-net) via a veth pair, and how that network is connected to the switch s1 via the network bridge h1-br." src="assets/container_interface_dark.png" width="400">
+  <img alt="Shows how a container (h1) is connected to its network (h1-net) via a veth pair, and how that network is connected to the switch s1 via the network bridge h1-br." src="assets/p4-enabled-container-migration-in-kubernetes/assets/container_interface_dark.png" width="400">
 </picture>
 
 We wrote a script to create a network and a pod for each container. A pod is a group of containers with a shared IP address. This is also the case within the Kubernetes network model. We built a container image using the TCP server executable from the previous steps. Analogously, we built a client image. 
@@ -182,7 +182,7 @@ The following diagram shows the network topology, which consists of 4 Podman net
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/container_network_light.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/container_network_dark.png">
-  <img alt="Shows how hosts h1-h4 are connected to their respective networks and how the container networks are connected to the switch s1." src="assets/container_network_dark.png" width="400">
+  <img alt="Shows how hosts h1-h4 are connected to their respective networks and how the container networks are connected to the switch s1." src="assets/p4-enabled-container-migration-in-kubernetes/assets/container_network_dark.png" width="400">
 </picture>
 
 ### Redis container migration
@@ -197,7 +197,7 @@ A producer, also running on `h1`, periodically fetches a numerical ‘counter’
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/redis_light.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/redis_dark.png">
-  <img alt="Shows the architecture of the Redis migration example, with BE, FE and producer running on h1, and Redis DB on h2, and an arrow showcasing how Redis DB should be migrated to h3." src="assets/redis_dark.png" width="500">
+  <img alt="Shows the architecture of the Redis migration example, with BE, FE and producer running on h1, and Redis DB on h2, and an arrow showcasing how Redis DB should be migrated to h3." src="assets/p4-enabled-container-migration-in-kubernetes/assets/redis_dark.png" width="500">
 </picture>
 
 After deploying this system, we can observe the counter being periodically incremented by the producer. We perform a migration of the Redis DB from host 2 to host 3, the same way as in the previous examples, and observe little to no downtime from the client’s perspective. 
