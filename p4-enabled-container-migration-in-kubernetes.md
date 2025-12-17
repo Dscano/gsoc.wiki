@@ -74,6 +74,8 @@ The following diagram shows the initial network topology, with three hosts (`h1`
   <img alt="Shows a graph of nodes and switches to demostrate a simple load balancing solution." src="assets/simple_lb_dark.png" width="500">
 </picture>
 
+![](assets/simple_lb_dark.png)
+
 
 ### Controller
 Relevant PRs:  
